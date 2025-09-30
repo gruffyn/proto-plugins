@@ -1,0 +1,23 @@
+# A TOML plugin for proto:
+# https://moonrepo.dev/docs/proto/plugins#toml-plugin
+
+name = "datasubst"
+type = "cli"
+
+[platform.macos]
+download-file = "datasubst-v{version}-darwin-{arch}.tar.gz"
+exe-path = "datasubst/datasubst"
+
+[platform.linux]
+download-file = "datasubst-v{version}-linux-{arch}.tar.gz"
+exe-path = "datasubst/datasubst"
+
+[install]
+download-url = "https://github.com/marcelocarlos/datasubst/releases/download/v{version}/{download_file}"
+
+[install.arch]
+aarch64 = "arm64"
+x86_64 = "amd64"
+
+[resolve]
+git-url = "https://github.com/marcelocarlos/datasubst"
